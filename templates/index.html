@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futbolchilar Portali</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+
+    <div class="container mx-auto mt-10 p-5">
+        <h1 class="text-4xl font-bold text-blue-600 mb-8 text-center">🏆 Futbolchilar Ro'yxati</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-700">Yangi Futbolchi</h2>
+                <form action="/admin/add" method="POST" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-600">Ism-sharif</label>
+                        <input type="text" name="name" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Masalan: Messi" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-600">Jamoasi</label>
+                        <input type="text" name="team" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Masalan: Inter Miami" required>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white font-bold py-2 rounded hover:bg-blue-700 transition duration-300">
+                        Qo'shish +
+                    </button>
+                </form>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-700">Jamoa Tarkibi</h2>
+                
+                {{if .players}}
+                    {{range .players}}
+                    <div class="bg-white p-4 rounded-lg shadow flex justify-between items-center border-l-4 border-blue-500 hover:scale-105 transition-transform">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">{{.Name}}</h3>
+                            <p class="text-gray-500 uppercase text-sm tracking-wider">{{.Team}}</p>
+                        </div>
+                        <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full uppercase">Active</span>
+                    </div>
+                    {{end}}
+                {{else}}
+                    <div class="text-center p-10 bg-white rounded-lg shadow italic text-gray-400">
+                        Hali futbolchilar qo'shilmagan...
+                    </div>
+                {{end}}
+
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
